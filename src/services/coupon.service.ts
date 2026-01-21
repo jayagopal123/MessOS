@@ -61,14 +61,12 @@ export class CouponService {
         ? coupon.expires_at
         : maxValidUntil;
 
-    if (now > validUntil && coupon.status === "ACTIVE") {
-      coupon.status = "EXPIRED";
-      coupon.expires_at = validUntil;
-      await coupon.save();
+    if (now > validUntil) {
+      await Coupon.deleteOne({ _id: coupon._id });
       return true;
     }
 
-    return now > validUntil;
+    return false;
   }
 
   /**

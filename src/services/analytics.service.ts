@@ -168,7 +168,7 @@ export class AnalyticsService {
     );
 
     // Total users
-    const totalUsers = await User.countDocuments({ role: "user" });
+    const totalUsers = await User.countDocuments({});
 
     // Today's meals
     const todayMeals = await Meal.countDocuments({

@@ -194,18 +194,19 @@ export default function AdminDashboard() {
   const fetchDashboardStats = async () => {
     try {
       const response = await analyticsService.getDashboardStats();
-      setStats(response.data || response);
+      const raw = (response as any)?.data ?? response;
+
+      setStats({
+        totalUsers: raw?.total_users ?? raw?.totalUsers ?? 0,
+        totalExpenses: raw?.monthly_expense ?? raw?.totalExpenses ?? 0,
+        totalFeedback: raw?.total_feedback ?? raw?.totalFeedback ?? 0,
+        averageRating: raw?.monthly_avg_rating ?? raw?.averageRating ?? 0,
+        todayMeals: raw?.today_meals ?? raw?.todayMeals ?? 0,
+        activeCoupons: raw?.active_coupons_today ?? raw?.activeCoupons ?? 0,
+      });
     } catch (error) {
       console.error("Failed to fetch dashboard stats:", error);
-      // Set demo stats
-      setStats({
-        totalUsers: 150,
-        totalExpenses: 250000,
-        totalFeedback: 89,
-        averageRating: 4.2,
-        todayMeals: 3,
-        activeCoupons: 45,
-      });
+      setStats(null);
     } finally {
       setIsLoading(false);
     }
